@@ -1,0 +1,448 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+'RangeParity.Online.Params.deterministicQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParity.Online.Params.deterministic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParity.Online.range_parity_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParity.Online.range_parity_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParity.Online.recipe_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParity.Online.choose_recipe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.fetch_and_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.flat_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.finish_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.flat_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParity.Online.range_parity_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParity.Online.range_parity_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.query_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.parity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParityQuadratic.Butterfly.EvenDepth.moment_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParityQuadratic.Butterfly.EvenDepth.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParityQuadratic.Butterfly.EvenDepth.protocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParityQuadratic.Butterfly.EvenDepth.public_protocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParityQuadratic.PaperButterfly.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParityQuadratic.PaperButterfly.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParityQuadratic.PaperButterfly.protocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParityQuadratic.PaperButterfly.butterfly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParityQuadratic.ManuscriptChecks.weight_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParityQuadratic.ManuscriptChecks.packed_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeParityQuadratic.ManuscriptChecks.cover_simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.main_from_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ButterflyLB.path_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ButterflyLB.path_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StabbingLB.stabbing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionLB.prefix_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionLB.range_median' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionLB.prefix_selection_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectionLB.range_median_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RangeParityV6 | 5831 declarations | 3614 theorem constants including generated proofs | axioms [propext,
+ Quot.sound,
+ Classical.choice]
+Audit.main_from_tail   axioms=[propext, Classical.choice, Quot.sound], project references=1474
+PASS RangeParityQuadratic.finite_quadratic
+PASS RangeParityQuadratic.Greedy.records
+PASS RangeParityQuadratic.Uniform.frame_records
+PASS RangeParityQuadratic.Cover.frequency_charge
+PASS RangeParityQuadratic.Paired.pathSign
+PASS RangeParityQuadratic.Paired.mean_project
+PASS RangeParityQuadratic.Cover.likely_cover
+PASS RangeParityQuadratic.Adaptive.compile_paid
+PASS RangeParityQuadratic.Publication.encode_spec
+PASS RangeParity.Online.Params.cutQ
+PASS RangeParity.Online.Params.legalStream
+PASS RangeParity.Online.Params.truthQ
+PASS RangeParity.Online.Params.changes_disjoint
+PASS RangeParity.Online.recipe_law
+PASS RangeParity.Online.choose_recipe
+PASS RangeParityQuadratic.Good.merge_paid
+PASS RangeParityQuadratic.Bridge.Source.compatible
+PASS RangeParityQuadratic.Bridge.weight_bound
+PASS RangeParityQuadratic.Cancel.cancellation
+PASS RangeParityQuadratic.Butterfly.protocol
+PASS RangeParityQuadratic.Decoder.correct
+PASS RangeParity.Online.Params.deterministic_tail
+PASS RangeParityQuadratic.Adaptive.partial_eval
+PASS RangeParity.Online.Params.random_tail
+PASS RangeParity.Online.Params.distributionQ
+PASS Audit.flat_tail
+PASS Audit.half_tail
+PASS Audit.returning_spec
+PASS Audit.flatLaw
+PASS Audit.cost_eq
+PASS Audit.parity_eq
+PASS Audit.stopped_eq
+PASS RangeParityQuadratic.Overflow.overflow_bits
+PASS RangeParityQuadratic.Cancel.magnitude
+PASS RangeParityQuadratic.Cancel.tail_bound
+PASS RangeParityQuadratic.Frame.recombine
+PASS RangeParityQuadratic.Numeric.loss
+PASS RangeParityQuadratic.Numeric.pack
+PASS RangeParityQuadratic.Good.target_mass
+PASS RangeParityQuadratic.compare
+PASS RangeParityQuadratic.scale
+Audit.flat_lower_bound   axioms=[propext, Classical.choice, Quot.sound], project references=1468
+PASS RangeParityQuadratic.finite_quadratic
+PASS RangeParityQuadratic.Greedy.records
+PASS RangeParityQuadratic.Uniform.frame_records
+PASS RangeParityQuadratic.Cover.frequency_charge
+PASS RangeParityQuadratic.Paired.pathSign
+PASS RangeParityQuadratic.Paired.mean_project
+PASS RangeParityQuadratic.Cover.likely_cover
+PASS RangeParityQuadratic.Adaptive.compile_paid
+PASS RangeParityQuadratic.Publication.encode_spec
+PASS RangeParity.Online.Params.cutQ
+PASS RangeParity.Online.Params.legalStream
+PASS RangeParity.Online.Params.truthQ
+PASS RangeParity.Online.Params.changes_disjoint
+PASS RangeParity.Online.recipe_law
+PASS RangeParity.Online.choose_recipe
+PASS RangeParityQuadratic.Good.merge_paid
+PASS RangeParityQuadratic.Bridge.Source.compatible
+PASS RangeParityQuadratic.Bridge.weight_bound
+PASS RangeParityQuadratic.Cancel.cancellation
+PASS RangeParityQuadratic.Butterfly.protocol
+PASS RangeParityQuadratic.Decoder.correct
+PASS RangeParity.Online.Params.deterministicQ
+PASS RangeParity.Online.Params.randomQ_points
+PASS Audit.queryMean
+PASS Audit.query_eq
+PASS Audit.flatLaw
+PASS Audit.cost_eq
+PASS Audit.parity_eq
+PASS Audit.stopped_eq
+PASS RangeParityQuadratic.Overflow.overflow_bits
+PASS RangeParityQuadratic.Cancel.magnitude
+PASS RangeParityQuadratic.Cancel.tail_bound
+PASS RangeParityQuadratic.Frame.recombine
+PASS RangeParityQuadratic.Numeric.loss
+PASS RangeParityQuadratic.Numeric.pack
+PASS RangeParityQuadratic.Good.target_mass
+PASS RangeParityQuadratic.compare
+PASS RangeParityQuadratic.scale
+Audit.flat_tail   axioms=[propext, Quot.sound, Classical.choice], project references=1471
+PASS RangeParityQuadratic.finite_quadratic
+PASS RangeParityQuadratic.Greedy.records
+PASS RangeParityQuadratic.Uniform.frame_records
+PASS RangeParityQuadratic.Cover.frequency_charge
+PASS RangeParityQuadratic.Paired.pathSign
+PASS RangeParityQuadratic.Paired.mean_project
+PASS RangeParityQuadratic.Cover.likely_cover
+PASS RangeParityQuadratic.Adaptive.compile_paid
+PASS RangeParityQuadratic.Publication.encode_spec
+PASS RangeParity.Online.Params.cutQ
+PASS RangeParity.Online.Params.legalStream
+PASS RangeParity.Online.Params.truthQ
+PASS RangeParity.Online.Params.changes_disjoint
+PASS RangeParity.Online.recipe_law
+PASS RangeParity.Online.choose_recipe
+PASS RangeParityQuadratic.Good.merge_paid
+PASS RangeParityQuadratic.Bridge.Source.compatible
+PASS RangeParityQuadratic.Bridge.weight_bound
+PASS RangeParityQuadratic.Cancel.cancellation
+PASS RangeParityQuadratic.Butterfly.protocol
+PASS RangeParityQuadratic.Decoder.correct
+PASS RangeParity.Online.Params.deterministic_tail
+PASS RangeParityQuadratic.Adaptive.partial_eval
+PASS RangeParity.Online.Params.random_tail
+PASS RangeParity.Online.Params.distributionQ
+PASS Audit.finish_eq
+PASS Audit.probability_eq
+PASS Audit.fetch_and_reply
+PASS RangeParity.Online.Params.tail_chargeQ
+PASS RangeParity.Online.Params.tail_exteriorQ
+PASS RangeParity.Online.Params.invalid_tail
+PASS RangeParity.Online.Params.tail_good_answer
+PASS RangeParity.Online.Params.compareTail
+PASS Audit.flatLaw
+PASS Audit.cost_eq
+PASS Audit.parity_eq
+PASS Audit.stopped_eq
+PASS RangeParityQuadratic.Overflow.overflow_bits
+PASS RangeParityQuadratic.Cancel.magnitude
+PASS RangeParityQuadratic.Cancel.tail_bound
+PASS RangeParityQuadratic.Frame.recombine
+PASS RangeParityQuadratic.Numeric.loss
+PASS RangeParityQuadratic.Numeric.pack
+PASS RangeParityQuadratic.Good.target_mass
+PASS RangeParityQuadratic.compare
+PASS RangeParityQuadratic.scale
+Audit.flat_lower_bound (C : ℕ) :
+  ∃ K,
+    0 < K ∧
+      ∃ n₀,
+        ∀ n ≥ n₀,
+          ∃ e,
+            (∃ p, RangeParity.Online.Recipe C n p ∧ ∃ (fit : 32 * (p.L + 1) * p.N + 1 ≤ n), e = Audit.flatLaw p fit) ∧
+              ∀ (a w r : ℕ),
+                ↑a ≤ Real.log ↑n ^ 2 →
+                  ↑w ≤ Real.log ↑n ^ 2 →
+                    ↑r ≤ Real.log ↑n ^ 2 →
+                      ∀ (T : Type) [inst : MeasurableSpace T] (μ : MeasureTheory.Measure T)
+                        [MeasureTheory.IsProbabilityMeasure μ] (F : T → Audit.Machine a w r),
+                        MeasureTheory.Integrable (fun t => Audit.probes e (F t)) μ →
+                          MeasureTheory.Integrable (fun t => Audit.updates e (F t)) μ →
+                            (∀ (x : e.X) (t : e.S) (j : e.J),
+                                ∀ᵐ (z : T) ∂μ,
+                                  (Audit.ask (F z) (Audit.stopped e x t) (e.query j)).1 =
+                                    Audit.parity (Audit.stopped e x t) (e.query j)) →
+                              ∫ (z : T), Audit.updates e (F z) ∂μ ≤ ↑e.m * ↑w ^ C →
+                                (Real.log ↑n / Real.log (Real.log ↑n)) ^ 2 ≤ K * ∫ (z : T), Audit.probes e (F z) ∂μ
+Audit.flat_tail (C : ℕ) :
+  ∃ nmin law,
+    (∀ (n : ℕ) (hn : n ≥ nmin),
+        ∃ p, RangeParity.Online.Recipe C n p ∧ ∃ (fit : 32 * (p.L + 1) * p.N + 1 ≤ n), law n hn = Audit.flatLaw p fit) ∧
+      ∀ (ξ : ℝ),
+        0 < ξ →
+          ∃ c,
+            0 < c ∧
+              ∃ n₀ ≥ nmin,
+                ∀ n ≥ n₀,
+                  ∀ (hn : n ≥ nmin),
+                    have e := law n hn;
+                    have u := c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ 2;
+                    ∀ (a w r : ℕ),
+                      ↑a ≤ Real.log ↑n ^ 2 →
+                        ↑w ≤ Real.log ↑n ^ 2 →
+                          ↑r ≤ Real.log ↑n ^ 2 →
+                            ∀ (T : Type) [inst : MeasurableSpace T] (μ : MeasureTheory.Measure T)
+                              [MeasureTheory.IsProbabilityMeasure μ] (F : T → Audit.Machine a w r)
+                              (S : T → Audit.Last a w r),
+                              MeasureTheory.Integrable (fun t => Audit.probability e (F t) (S t) u) μ →
+                                MeasureTheory.Integrable (fun t => Audit.updates e (F t)) μ →
+                                  (∀ (x : e.X) (t : e.S) (j : e.J),
+                                      ∀ᵐ (z : T) ∂μ,
+                                        ∀ (v : Bool),
+                                          (Audit.finish (F z) (S z) (Audit.stopped e x t) (e.query j)).1 = some v →
+                                            v = Audit.parity (Audit.stopped e x t) (e.query j)) →
+                                    ∫ (z : T), Audit.updates e (F z) ∂μ ≤ ↑e.m * ↑w ^ C →
+                                      ∫ (z : T), Audit.probability e (F z) (S z) u ∂μ < ξ
+RangeParityQuadratic.PaperButterfly.moment {B ℓ t r W : ℕ} (hd : 2 * t ≤ ℓ) (hW : 4 ≤ W) (heven : Even W)
+  (hB : B = W ^ 8) (φ : RangeParityQuadratic.PaperButterfly.Batch ℓ B r → ℝ)
+  (hg : ∀ (b : RangeParityQuadratic.PaperButterfly.Batch ℓ B r), |φ b| ≤ 1)
+  (hs :
+    ∀ (b : RangeParityQuadratic.PaperButterfly.Batch ℓ B r),
+      φ b ≠ 0 → RangeParityQuadratic.PaperButterfly.disjoint hd b) :
+  (RangeParity.Moment.mean fun x => |RangeParityQuadratic.PaperButterfly.correlation hd φ x| ^ W ^ 14) ^ (↑(W ^ 14))⁻¹ ≤
+    ↑W ^ (-(↑r * ↑(2 * t) / 4))
+RangeParityQuadratic.PaperButterfly.butterfly.{u_1, u_2} {B ℓ t W : ℕ} {M : Type u_1} [Fintype M] {T : Type u_2}
+  [MeasurableSpace T] (μ : MeasureTheory.Measure T) [MeasureTheory.IsProbabilityMeasure μ] (ht : 2 ≤ 2 * t)
+  (hd : 2 * t ≤ ℓ) (hW : 4 ≤ W) (heven : Even W) (hB : B = W ^ 8) (hM : Fintype.card M ≤ 2 ^ B ^ (2 * t))
+  (g :
+    T → M → RangeParityQuadratic.PaperButterfly.Batch ℓ B (RangeParityQuadratic.PaperButterfly.batchSize W (2 * t)) → ℝ)
+  (choose : T → RangeParityQuadratic.PaperButterfly.Table (2 * t) B → M) (Γ : ℝ) (hΓ : 0 ≤ Γ)
+  (hg :
+    ∀ (s : T) (m : M)
+      (b : RangeParityQuadratic.PaperButterfly.Batch ℓ B (RangeParityQuadratic.PaperButterfly.batchSize W (2 * t))),
+      |g s m b| ≤ Γ)
+  (hi : MeasureTheory.Integrable (fun s => RangeParityQuadratic.PaperButterfly.payoff hd (g s) (choose s)) μ) :
+  |∫ (s : T), RangeParityQuadratic.PaperButterfly.payoff hd (g s) (choose s) ∂μ| ≤
+    Γ *
+      (2 ^ RangeParityQuadratic.PaperButterfly.batchSize W (2 * t) *
+        ↑W ^ (-(↑(RangeParityQuadratic.PaperButterfly.batchSize W (2 * t)) * ↑(2 * t) / 4)))
+RangeParityQuadratic.ManuscriptChecks.cover_simulation {α J X B : Type} [Fintype α] [Fintype J] [Fintype X]
+  {n r h T W k b c : ℕ} [Nonempty X] (part : X → J) (word : X → ℕ → Option α)
+  (run : J → B → RangeParityQuadratic.Bridge.Query α n (r * T)) (safe : ∀ (j : J) (q : B), (run j q).safe) (hW : 16 ≤ W)
+  (hr : 1 ≤ r) (hh : 1 ≤ h) (size : ∀ (x : X), {u ∈ Finset.range n | word x u ≠ none}.card ≤ k * W ^ 10)
+  (short : (n * Fintype.card α + 1) ^ (k / W ^ 12) ≤ 2 ^ b) (flags : (n + 1) ^ (k / W) ≤ 2 ^ c)
+  (bits : Fintype.card J * (1 + (2 ^ b + 1) ^ W ^ 11 * 2 ^ c * 2 ^ b) ≤ 2 ^ k)
+  (loss : Real.exp (-(↑(k / W ^ 12) + 1) / 4) + 2 ^ b / 2 ^ k ≤ 1 / ↑W ^ (76 * (r * h)))
+  (growth : Real.exp (2 * ↑T / ↑W) ≤ 2) :
+  have hw := ⋯;
+  have F := RangeParityQuadratic.Uniform.frame part word n W k hw run safe;
+  (∀ (x : X),
+      have S := RangeParityQuadratic.Uniform.src part word n W hw (part x);
+      (RangeParityQuadratic.Greedy.picks S k x).card ≤ W ^ 11 ∧
+        (RangeParityQuadratic.Greedy.marks S k x).card ≤ k * W ^ 37 ∧
+          ∀ (y : RangeParityQuadratic.Greedy.likely S k),
+            (RangeParityQuadratic.Greedy.residual S k x ↑y).card ≤ k / W) ∧
+    F.packed k ∧
+      F.rare (r * h) ∧
+        (∀ (s : RangeParityQuadratic.Cancel.Tape n),
+            ∃ enc dec,
+              (∀ (m : Fin (2 ^ k)) (q : B), |dec m q| ≤ ↑W ^ (75 * (r * h))) ∧
+                ∀ (x : X) (q : B), dec (enc x) q = F.raw (r * h) x q s) ∧
+          ∀ (q : B),
+            (RangeParity.Moment.mean fun x =>
+                  RangeParityQuadratic.Cancel.avg (1 / ↑W ^ 24)
+                    (RangeParityQuadratic.Cancel.weight (1 / ↑W ^ 24) (↑W) (F.tree (F.part x) x q) (r * h) [])) ≤
+                Real.exp (2 * ↑(r * T) / ↑W) ∧
+              (∀ (x : X) (s : RangeParityQuadratic.Cancel.Tape n), |F.raw (r * h) x q s| ≤ ↑W ^ (75 * (r * h))) ∧
+                (RangeParity.Moment.mean fun x => |F.value (r * h) x q - F.truth (r * h) x q|) ≤ 1 / √(↑W ^ (r * h))
+RangeParity.Online.recipe_unique {C n : ℕ} {p q : RangeParity.Online.Params} (hp : RangeParity.Online.Recipe C n p)
+  (hq : RangeParity.Online.Recipe C n q) : p = q
+Audit.main_from_tail (C A : ℝ) (hC : 1 ≤ C) :
+  ∃ c,
+    0 < c ∧
+      ∃ n₀,
+        ∀ n ≥ n₀,
+          ∃ e,
+            (∃ p,
+                RangeParity.Online.Recipe ⌈C⌉₊ n p ∧ ∃ (fit : 32 * (p.L + 1) * p.N + 1 ≤ n), e = Audit.flatLaw p fit) ∧
+              ∀ (a w r : ℕ),
+                1 ≤ w →
+                  ↑a ≤ A * Real.log ↑n →
+                    ↑w ≤ A * Real.log ↑n →
+                      ↑r ≤ A * Real.log ↑n →
+                        ∀ (T : Type) [inst : MeasurableSpace T] (μ : MeasureTheory.Measure T)
+                          [MeasureTheory.IsProbabilityMeasure μ] (F : T → Audit.Machine a w r),
+                          MeasureTheory.Integrable (fun z => Audit.probes e (F z)) μ →
+                            MeasureTheory.Integrable (fun z => Audit.updates e (F z)) μ →
+                              (∀ (u : ℝ),
+                                  MeasureTheory.Integrable
+                                    (fun z => Audit.probability e (F z) (Audit.totalLast (F z)) u) μ) →
+                                (∀ (x : e.X) (t : e.S) (j : e.J),
+                                    ∀ᵐ (z : T) ∂μ,
+                                      (Audit.ask (F z) (Audit.stopped e x t) (e.query j)).1 =
+                                        Audit.parity (Audit.stopped e x t) (e.query j)) →
+                                  ∫ (z : T), Audit.updates e (F z) ∂μ ≤ ↑e.m * ↑w ^ C →
+                                    c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ 2 ≤ ∫ (z : T), Audit.probes e (F z) ∂μ
+Audit.nonvacuous :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∃ w,
+      1 ≤ w ∧
+        ↑w ≤ Real.log ↑n ^ 2 ∧
+          n * n ≤ 2 ^ w ∧
+            ∃ M,
+              ∀ (l : List Audit.Point),
+                l.Nodup →
+                  (∀ p ∈ l, Audit.inside n p) →
+                    Audit.cost M l = l.length ∧ ∀ (q : Audit.Point), Audit.ask M l q = (Audit.parity l q, 2 ^ w)
+RangeParityQuadratic.Greedy.reconstruct_flags {α X : Type} {n b c W : ℕ} [Fintype α] [Fintype X]
+  (S : RangeParityQuadratic.Bridge.Source α X (1 / ↑W ^ 24) n) (k : ℕ) (x : X) (hW : 2 ≤ W)
+  (hsize : RangeParityQuadratic.Overflow.count (RangeParityQuadratic.Greedy.positive (S.H x)) n ≤ k * W ^ 10)
+  (small : Fin (2 ^ b) → RangeParityQuadratic.Greedy.Visible α)
+  (hs :
+    ∀ (y : RangeParityQuadratic.Greedy.Visible α),
+      List.length y = n → (RangeParityQuadratic.Greedy.nonblank n y).card ≤ k / W ^ 12 → ∃ z, small z = y)
+  (read : Fin (2 ^ c) → Finset ℕ) (hr : ∀ L ⊆ Finset.range n, L.card ≤ k / W → ∃ z, read z = L) :
+  ∃ v,
+    ∀ (s : RangeParityQuadratic.Cancel.Tape n),
+      RangeParityQuadratic.Greedy.policy S k x s = false →
+        ∃ z,
+          RangeParityQuadratic.Greedy.mask n
+              (RangeParityQuadratic.Greedy.gather v (RangeParityQuadratic.Greedy.high S ∘ small)) (read z) =
+            List.map Prod.fst
+              (RangeParityQuadratic.Decoder.rows (RangeParityQuadratic.Greedy.marked S k).kernel (↑W)
+                ((RangeParityQuadratic.Greedy.marked S k).H x) [] s)
+RangeParityQuadratic.Overflow.overflow_bits.{u_1, u_2} {ι : Type u_1} {Y : Type u_2} {n : ℕ} [Fintype ι] [DecidableEq Y]
+  (mask : ι → ℕ → Bool) (m : ι → ℝ) (code : ι → RangeParityQuadratic.Cancel.Tape n → Y) (k W B : ℕ) (hW : 2 ≤ W)
+  (hm : ∀ (i : ι), 0 ≤ m i) (hm1 : ∑ i, m i = 1)
+  (hP : ∀ (i : ι), RangeParityQuadratic.Overflow.count (mask i) n ≤ k * W ^ 10) (decode : Fin (2 ^ B) → Y)
+  (hdec :
+    ∀ (i : ι) (s : RangeParityQuadratic.Cancel.Tape n),
+      RangeParityQuadratic.Overflow.hits (mask i) s ≤ k / W ^ 12 → ∃ j, decode j = code i s) :
+  (∑ i,
+      m i *
+        RangeParityQuadratic.Cancel.avg (1 / ↑W ^ 24) fun s =>
+          if RangeParityQuadratic.Overflow.over mask m (1 / ↑W ^ 24) code k (k / W ^ 12) i s = true then 1 else 0) ≤
+    Real.exp (-(↑(k / W ^ 12) + 1) / 4) + 2 ^ B / 2 ^ k
+RangeParityQuadratic.Cancel.cancellation {n : ℕ} {p : ℝ} (hp : 0 < p) (t : RangeParityQuadratic.Cancel.Program n)
+  (budget : ℕ) (past : List Bool) :
+  RangeParityQuadratic.Cancel.avg p (RangeParityQuadratic.Cancel.estimate p t budget past) =
+    RangeParityQuadratic.Cancel.target t budget
+RangeParityQuadratic.ManuscriptChecks.weight_unconditional {α J X B : Type} [Fintype α] [Fintype J] [Fintype X] {n : ℕ}
+  {w : ℝ} {steps : ℕ} (F : RangeParityQuadratic.Frame α J X B w n steps) (hw : 1 ≤ w) (A : ℕ) (q : B) :
+  (RangeParity.Moment.mean fun x =>
+      RangeParityQuadratic.Cancel.avg (1 / w ^ 24)
+        (RangeParityQuadratic.Cancel.weight (1 / w ^ 24) w (F.tree (F.part x) x q) A [])) ≤
+    Real.exp (2 * ↑steps / w)
+RangeParityQuadratic.ManuscriptChecks.simulation_corollary {α J X B : Type} [Fintype α] [Fintype J] [Fintype X] {W : ℝ}
+  {n r h T : ℕ} (U : RangeParityQuadratic.Frame α J X B W n (r * T)) (hW : 16 ≤ W) (hr : 1 ≤ r) (hh : 1 ≤ h)
+  (ht : Real.exp (2 * ↑T / W) ≤ 2) (ho : U.rare (r * h)) (b : B) :
+  (∀ (x : X) (s : RangeParityQuadratic.Cancel.Tape n), |U.raw (r * h) x b s| ≤ W ^ (75 * (r * h))) ∧
+    (RangeParity.Moment.mean fun x => |U.value (r * h) x b - U.truth (r * h) x b|) ≤ 1 / √(W ^ (r * h))
+PASS endpoint ButterflyLB.path_tail | 8 checked dependencies | [propext, Classical.choice, Quot.sound]
+PASS endpoint ButterflyLB.path_main | 4 checked dependencies | [propext, Classical.choice, Quot.sound]
+PASS endpoint StabbingLB.stabbing | 4 checked dependencies | [propext, Classical.choice, Quot.sound]
+PASS endpoint SelectionLB.prefix_selection | 8 checked dependencies | [propext, Classical.choice, Quot.sound]
+PASS endpoint SelectionLB.range_median | 8 checked dependencies | [propext, Classical.choice, Quot.sound]
+PASS endpoint SelectionLB.prefix_selection_index | 11 checked dependencies | [propext, Classical.choice, Quot.sound]
+PASS endpoint SelectionLB.range_median_index | 11 checked dependencies | [propext, Classical.choice, Quot.sound]
+ButterflyLB.path_tail (C : ℝ) :
+  ∃ law,
+    (∀ᶠ (n : ℕ) in Filter.atTop, RangeParity.Online.Recipe ⌈C⌉₊ n (law n) ∧ ButterflyLB.SizeBounds ⌈C⌉₊ n (law n)) ∧
+      ∀ (ξ : ℝ),
+        0 < ξ →
+          ∃ c,
+            0 < c ∧
+              ∀ᶠ (n : ℕ) in Filter.atTop,
+                have p := law n;
+                have u := c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ 2;
+                ∀ (a w r : ℕ),
+                  1 ≤ w →
+                    ↑a ≤ Real.log ↑n ^ 2 →
+                      ↑w ≤ Real.log ↑n ^ 2 →
+                        ↑r ≤ Real.log ↑n ^ 2 →
+                          ∀ (T : Type) [inst : MeasurableSpace T] (μ : MeasureTheory.Measure T)
+                            [MeasureTheory.IsProbabilityMeasure μ] (F : T → ButterflyLB.Machine p.B p.L a w r)
+                            (R : T → ButterflyLB.Last p.B p.L a w r),
+                            MeasureTheory.Integrable (fun z => ButterflyLB.probability p (F z) (R z) u) μ →
+                              MeasureTheory.Integrable (fun z => ButterflyLB.updates p (F z)) μ →
+                                (∀ (X : p.Table) (t : p.Mark) (q : RangeParity.ExposureDigits.Query p.L p.B),
+                                    ∀ᵐ (z : T) ∂μ,
+                                      ∀ (v : Bool),
+                                        (ButterflyLB.finish (F z) (R z) (p.deposits X t) q).1 = some v →
+                                          v = ButterflyLB.answer (p.deposits X t) q) →
+                                  ∫ (z : T), ButterflyLB.updates p (F z) ∂μ ≤ 8 * ↑p.N * ↑p.L * ↑w ^ C →
+                                    ∫ (z : T), ButterflyLB.probability p (F z) (R z) u ∂μ < ξ
+ButterflyLB.path_main (C : ℝ) :
+  ∃ c,
+    0 < c ∧
+      ∃ law,
+        ∀ (A : ℝ),
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            let p := law n;
+            RangeParity.Online.Recipe ⌈C⌉₊ n p ∧
+              ButterflyLB.SizeBounds ⌈C⌉₊ n p ∧
+                (∀ (X : p.Table) (t : p.Mark),
+                    (ButterflyLB.full p X).length ≤ n ∧
+                      (∀ e ∈ ButterflyLB.full p X, RangeParity.Geometry.Deposit.Valid p.B p.L e) ∧
+                        p.deposits X t <+: ButterflyLB.full p X) ∧
+                  ∀ (a w r : ℕ),
+                    1 ≤ w →
+                      ↑a ≤ A * Real.log ↑n →
+                        ↑w ≤ A * Real.log ↑n →
+                          ↑r ≤ A * Real.log ↑n →
+                            ∀ (T : Type) [inst : MeasurableSpace T] (μ : MeasureTheory.Measure T)
+                              [inst_1 : MeasureTheory.IsProbabilityMeasure μ]
+                              (F : T → ButterflyLB.Machine p.B p.L a w r),
+                              MeasureTheory.Integrable (fun z => ButterflyLB.probes p (F z)) μ →
+                                MeasureTheory.Integrable (fun z => ButterflyLB.updates p (F z)) μ →
+                                  (∀ (u : ℝ),
+                                      MeasureTheory.Integrable
+                                        (fun z => ButterflyLB.probability p (F z) (ButterflyLB.total (F z)) u) μ) →
+                                    (∀ (X : p.Table) (t : p.Mark) (q : RangeParity.ExposureDigits.Query p.L p.B),
+                                        ∀ᵐ (z : T) ∂μ,
+                                          (ButterflyLB.ask (F z) (p.deposits X t) q).1 =
+                                            ButterflyLB.answer (p.deposits X t) q) →
+                                      ∫ (z : T), ButterflyLB.updates p (F z) ∂μ ≤ 2 * ↑p.N * ↑p.L * ↑w ^ C →
+                                        c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ 2 ≤
+                                          ∫ (z : T), ButterflyLB.probes p (F z) ∂μ
+StabbingLB.stabbing (C A : ℝ) (hC : 1 ≤ C) :
+  ∃ c,
+    0 < c ∧
+      ∃ n₀,
+        ∀ n ≥ n₀,
+          ∃ e,
+            ∀ (a w r : ℕ),
+              1 ≤ w →
+                ↑a ≤ A * Real.log ↑n →
+                  ↑w ≤ A * Real.log ↑n →
+                    ↑r ≤ A * Real.log ↑n →
+                      ∀ (T : Type) [inst : MeasurableSpace T] (μ : MeasureTheory.Measure T)
+                        [MeasureTheory.IsProbabilityMeasure μ] (F : T → StabbingLB.Machine a w r),
+                        MeasureTheory.Integrable (fun z => StabbingLB.probes e (F z)) μ →
+                          MeasureTheory.Integrable (fun z => StabbingLB.updates e (F z)) μ →
+                            (∀ (u : ℝ), MeasureTheory.Integrable (fun z => StabbingLB.fast e (F z) u) μ) →
+                              (∀ (x : e.X) (t : e.S) (j : e.J),
+                                  ∀ᵐ (z : T) ∂μ,
+                                    (StabbingLB.ask (F z) (StabbingLB.stopped e x t) (e.query j)).1 =
+                                      StabbingLB.parity (StabbingLB.stopped e x t) (e.query j)) →
+                                ∫ (z : T), StabbingLB.updates e (F z) ∂μ ≤ ↑e.m * ↑w ^ C →
+                                  c * (Real.log ↑n / Real.log (Real.log ↑n)) ^ 2 ≤
+                                    ∫ (z : T), StabbingLB.probes e (F z) ∂μ
+SelectionLB.prefix_selection (C A : ℝ) (hc : 1 ≤ C) (hA : 0 ≤ A) : SelectionLB.LowerBound false C A
+SelectionLB.range_median (C A : ℝ) (hc : 1 ≤ C) (hA : 0 ≤ A) : SelectionLB.LowerBound true C A
+SelectionLB.prefix_selection_index (C A : ℝ) (hc : 1 ≤ C) (hA : 0 ≤ A) : SelectionLB.IndexLowerBound false C A
+SelectionLB.range_median_index (C A : ℝ) (hc : 1 ≤ C) (hA : 0 ≤ A) : SelectionLB.IndexLowerBound true C A
+Stand-alone source and declaration audit passed.
