@@ -1,4 +1,5 @@
-import RangeParityV6
+import SignedButterfly
+import SignedTail
 import Lean.Util.CollectAxioms
 
 /-!
@@ -13,7 +14,7 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
-  for modName in [`RangeParityV6] do
+  for modName in [`RangeParityV6, `SignedBatch, `SignedCaps, `SignedGame, `SignedFinite, `SignedCompare, `SignedEnd, `SignedTail, `SignedButterfly] do
     let some i := env.getModuleIdx? modName | throwError "Module is missing: {modName}"
     let data := env.header.moduleData[i]!
     let mut thms := 0
@@ -128,3 +129,29 @@ run_cmd do
 #check SelectionLB.range_median
 #check SelectionLB.prefix_selection_index
 #check SelectionLB.range_median_index
+
+
+/-! Check that the new results actually use signed batching and the cap decoder. -/
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let common := [``RangeParityQuadratic.SignedBatch.row,
+     ``RangeParityQuadratic.SignedBatch.aggregate, ``RangeParityQuadratic.SignedCaps.target_eq,
+     ``RangeParityQuadratic.SignedCaps.compressed_public, ``RangeParityQuadratic.Butterfly.protocolAbs,
+     ``RangeParityQuadratic.signedFinite, ``RangeParity.Online.Params.signedCompareQ,
+     ``RangeParityQuadratic.Uniform.frame_records, ``RangeParityQuadratic.Cancel.cancellation]
+  for n in [``Audit.flat_bounded_error, ``Audit.flat_third_tail,
+            ``ButterflyLB.path_bounded_error, ``ButterflyLB.path_bounded_error_real] do
+    let (_, st) := ((CollectAxioms.collect n).run env).run {}
+    let extra := if n == ``Audit.flat_third_tail then
+      [``RangeParity.Online.Params.deterministic_signed_tail, ``Audit.signed_tail_transfer]
+    else [``RangeParity.Online.Params.signedAdvantage, ``Audit.successMean]
+    for d in common ++ extra do
+      unless st.visited.contains d do throwError "Missing dependency {d} in {n}"
+    for d in [``RangeParityQuadratic.finite_quadratic, ``Audit.flat_tail, ``Audit.flat_lower_bound] do
+      if st.visited.contains d then throwError "Unexpected exact-case dependency {d} in {n}"
+    logInfo m!"PASS signed endpoint {n} | {st.axioms}"
+
+#check Audit.flat_bounded_error
+#check Audit.flat_third_tail
+#check ButterflyLB.path_bounded_error_real

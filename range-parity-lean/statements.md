@@ -1,5 +1,13 @@
 # Statement inventory for dynamic path parity on butterflies
 
+## Bounded-error extension
+
+The eight Signed modules add four endpoints documented in
+[BoundedError.md](BoundedError.md). The inventory and file comparisons
+below describe the original December 23 release.
+
+## Original release
+
 No pre-existing Lean statement or proof changed. All original declarations, including the entire `Audit` namespace, agree with the supplied source after the four comment edits. No declaration was removed.
 
 The new material includes 91 theorems (64 public and 27 private), 70 definitions, 2 abbreviations and 6 structures. The list below covers every explicitly written declaration. Lean also generates auxiliary declarations such as recursors and equation lemmas. The module audit checks those as well.

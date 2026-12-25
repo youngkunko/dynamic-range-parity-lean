@@ -1,6 +1,20 @@
 # Dynamic path parity on butterflies and 2D range parity
 
-This stand-alone Lean project follows the numbering of the butterfly manuscript. All project-specific proofs are in `RangeParityV6.lean`. The file imports only the Lean standard library and Mathlib. It needs no earlier range parity project or compiled proof files.
+This Lean project contains the original proofs in `RangeParityV6.lean` and the bounded-error extension in eight signed modules. It needs only Lean and Mathlib, with no earlier range parity project or compiled project files. The results table below follows the revised manuscript. Comments in the original Lean files, the historical inventory and the original logs retain the December 23 numbering.
+
+## Bounded-error extension
+
+At average success at least 2/3 on the fixed hard law, `Audit.flat_bounded_error`
+proves the quadratic expected-query bound under expected amortized updates.
+`Audit.flat_third_tail` gives a joint probability greater than 5/96 of a correct
+return and more than a constant times (ln n / ln ln n)^2 distinct initial reads.
+The butterfly results are `ButterflyLB.path_bounded_error` and
+`ButterflyLB.path_bounded_error_real`. See [the proof map](BoundedError.md)
+for the precise models and proof dependencies.
+
+Section 5 of the paper enforces the individual allowance and Section 6 proves the signed bound. The paper derives the expectation from the joint event. Lean also retains a direct proof of the expected total probe bound in `SignedEnd.lean`. Appendix B describes the correspondence.
+
+The signed modules have been compiled with warnings treated as errors and audited by Lean's axiom collector. The December 23 verification reports and logs apply to the original files. On December 25 the original file and the signed modules also passed lean4checker and nanoda 0.4.33, an independent proof checker written in Rust.
 
 ## Reproducing the check
 
@@ -12,21 +26,34 @@ lake exe cache get
 lake env bash verify.sh
 ```
 
-With dependencies installed, the last command suffices. The supplied `verify.sh` compiles the entire source into a fresh temporary directory with warnings treated as errors. It then runs `CheckAll.lean`. The checker rejects project axioms, traverses the dependencies of every declaration, and permits only `propext`, `Classical.choice` and `Quot.sound`. It also checks selected proof dependencies for all seven new results and the three original range parity results. See `verification.log` for the successful run using the local Mathlib cache. The last line reads `Stand-alone source and declaration audit passed.`
+With dependencies installed, the last command suffices to check V6 and all eight signed modules. The supplied `verify.sh` compiles these modules into a fresh temporary directory with warnings treated as errors. It then runs `CheckAll.lean`. The checker rejects project axioms, traverses the dependencies of every declaration in these modules, and permits only `propext`, `Classical.choice` and `Quot.sound`. It also checks selected proof dependencies for ten original results and four bounded-error results. The original run is recorded in `verification.log`. The extended check ends with `All declarations and proof paths passed.`
 
 ## Results
 
-| Manuscript | Lean declaration | What is measured |
+| Updated statement | Lean declaration | Measurement |
+|---|---|---|
+| Theorem 1.1 | `ButterflyLB.path_bounded_error_real`, `ButterflyLB.path_bounded_error` | Expected probes |
+| Corollary 1.2 | `Audit.flat_bounded_error` | Expected probes |
+| Theorem 3.1 | `ButterflyLB.path_third_tail` | Joint event for an abortable path query |
+| Corollary A.2 | `Audit.flat_third_tail`, `Audit.flat_abort_reads` | Joint event and expected initial reads for an abortable range query |
+
+The supplementary file one directory up, `BoundedErrorChecks.lean`, proves `ButterflyLB.path_third_tail` and `Audit.flat_abort_reads` from `Audit.flat_third_tail`. Run `bash verify-all.sh` at the package root to include these checks and the original statement and correspondence checks.
+
+## Original zero-error results
+
+The two zero-error tail bounds hold for any fixed probability threshold. They remain available as separate results in the original development.
+
+| December 23 manuscript | Lean declaration | What is measured |
 |---|---|---|
 | Theorem 3.1 | `ButterflyLB.path_tail` | Probability of answering with few distinct initial reads |
-| Theorem 1.1 | `ButterflyLB.path_main` | Expected total probes for a path parity query |
+| Theorem 1.1, zero error | `ButterflyLB.path_main` | Expected total probes for a path parity query |
 | Corollary A.2 | `Audit.flat_tail` | Range parity probability bound |
-| Corollary 1.2 | `Audit.main_from_tail` | Expected probes for range parity |
+| Corollary 1.2, zero error | `Audit.main_from_tail` | Expected probes for range parity |
 | Corollary 1.3(i) | `StabbingLB.stabbing` | Stabbing parity with distinct rectangles |
 | Corollary 1.3(ii) | `SelectionLB.prefix_selection`, `SelectionLB.prefix_selection_index` | Parity of the returned index and the full index for prefix selection |
 | Corollary 1.3(iii) | `SelectionLB.range_median`, `SelectionLB.range_median_index` | Parity of the returned index and the full index for lower median |
 
-`statements.md` lists all additions and gives the Lean types. The existing statements and proofs are unchanged. The inventory compares this proof with the older range-only file in the original manuscript package. The revised manuscript explains the proof paths in Section 6.
+`statements.md` lists additions to the original range-only file and gives the Lean types. The existing statements and proofs are unchanged.
 
 The optional supplementary checker `Correspondence.lean` prints the definitions and statements used to match the manuscript. It also checks transitive dependencies of ten results. Its output is in `correspondence.log`. To reproduce that check after installing the pinned dependencies, run
 
@@ -45,9 +72,11 @@ The law in `path_tail` is fixed before the requested probability, bit budgets or
 
 ## Corollary 1.3
 
+The following Lean reductions cover zero error. Appendix A of the revised paper extends the lower bounds to per-input error at most 1/3.
+
 Stabbing uses the rectangle from each inserted point to (n,n). Injectivity preserves distinctness.
 
-The array proofs use a direct reduction from `Audit.flat_lower_bound` on a smaller grid. This differs from the edge-swap construction in Appendix A.3. The first coordinates in the hard point stream are distinct, so a single slot per column suffices. The rank proof locates a unique marker whose index reveals dominance parity. Padding turns a prefix rank into a lower median. For both problems the indices are zero-based, intervals are half-open, ranks are one-based, and any index with the appropriate value is allowed in a tie. Values from 0 through n suffice. The query trees may write as well as read.
+The array proofs use a direct reduction from `Audit.flat_lower_bound` on a smaller grid. This differs from the edge-swap construction in Appendix A. The first coordinates in the hard point stream are distinct, so a single slot per column suffices. The rank proof locates a unique marker whose index reveals dominance parity. Padding turns a prefix rank into a lower median. For both problems the indices are zero-based, intervals are half-open, ranks are one-based, and any index with the appropriate value is allowed in a tie. Values from 0 through n suffice. The query trees may write as well as read.
 
 The array starts at zero. The amortized work guarantee applies to every finite legal update history. `SelectionLB.warm` chooses a fixed history ending at the required initial array with expected excess cost within one unit of its supremum. Appending the encoded writes and then restoring their slots bounds the additional expected work, including initialization in the amortization argument. The history may depend on the data structure and tape distribution. It is fixed before the hard input or the actual tape. This proves the worst-input expected query bound of Corollary 1.3(ii) and (iii).
 
