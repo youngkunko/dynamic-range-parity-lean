@@ -1,5 +1,6 @@
 import SignedButterfly
 import SignedTail
+import ProgramBounds
 import Lean.Util.CollectAxioms
 
 /-!
@@ -14,7 +15,8 @@ set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
   let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
-  for modName in [`RangeParityV6, `SignedBatch, `SignedCaps, `SignedGame, `SignedFinite, `SignedCompare, `SignedEnd, `SignedTail, `SignedButterfly] do
+  for modName in [`RangeParityV6, `SignedBatch, `SignedCaps, `SignedGame, `SignedFinite, `SignedCompare, `SignedEnd, `SignedTail, `SignedButterfly,
+      `SignedCorollaries, `Programs, `ProgramBounds] do
     let some i := env.getModuleIdx? modName | throwError "Module is missing: {modName}"
     let data := env.header.moduleData[i]!
     let mut thms := 0
@@ -155,3 +157,47 @@ run_cmd do
 #check Audit.flat_bounded_error
 #check Audit.flat_third_tail
 #check ButterflyLB.path_bounded_error_real
+
+/-! Corollary 1.3 with bounded error and the bounds for arbitrary programs. Each
+must use the bounded-error bound for range parity and avoid the exact one. -/
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let permitted := #[``propext, ``Classical.choice, ``Quot.sound]
+  let rank := [``SelectionLB.bounds_of_error, ``SelectionLB.initial_history_of_work,
+    ``SelectionLB.rank_correct, ``Audit.flat_bounded_error]
+  let programs := [``CellProbe.Program.compile_run, ``CellProbe.Statistics.tree_work,
+    ``CellProbe.avg_integral]
+  for (n, required) in [
+      (``StabbingLB.stabbing_bounded_error, [``Audit.flat_bounded_error, ``StabbingLB.parity_map]),
+      (``SelectionLB.prefix_selection_bounded_error, rank),
+      (``SelectionLB.range_median_bounded_error, rank),
+      (``SelectionLB.prefix_selection_index_bounded_error, rank),
+      (``SelectionLB.range_median_index_bounded_error, rank),
+      (``CellProbe.range_parity, ``Audit.flat_bounded_error :: programs),
+      (``CellProbe.range_parity_every_input, ``CellProbe.range_parity :: programs),
+      (``CellProbe.range_parity_tail, ``Audit.flat_third_tail ::
+        ``CellProbe.Program.compile_reads :: ``CellProbe.Program.compile_cut :: programs),
+      (``CellProbe.path_parity, ``ButterflyLB.path_bounded_error_real :: programs),
+      (``CellProbe.stabbing, ``StabbingLB.stabbing_bounded_error :: programs),
+      (``CellProbe.stabbing_every_input, ``CellProbe.stabbing :: programs),
+      (``CellProbe.prefix_selection, ``CellProbe.Program.compile_run :: rank),
+      (``CellProbe.range_median, ``CellProbe.Program.compile_run :: rank)] do
+    let (_, st) := ((CollectAxioms.collect n).run env).run {}
+    for ax in st.axioms do
+      unless permitted.contains ax do throwError "Unapproved axiom {ax} in {n}"
+    for d in required do
+      unless st.visited.contains d do throwError "Missing dependency {d} in {n}"
+    for d in [``RangeParityQuadratic.finite_quadratic, ``Audit.flat_tail, ``Audit.flat_lower_bound] do
+      if st.visited.contains d then throwError "Unexpected exact-case dependency {d} in {n}"
+    logInfo m!"PASS program endpoint {n} | {st.axioms}"
+
+#check StabbingLB.stabbing_bounded_error
+#check SelectionLB.prefix_selection_bounded_error
+#check SelectionLB.range_median_bounded_error
+#check CellProbe.range_parity
+#check CellProbe.range_parity_every_input
+#check CellProbe.path_parity
+#check CellProbe.stabbing_every_input
+#check CellProbe.prefix_selection
+#check CellProbe.range_median

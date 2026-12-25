@@ -18,5 +18,8 @@ check SignedCompare
 check SignedEnd
 check SignedTail
 check SignedButterfly
+check SignedCorollaries
+check Programs
+check ProgramBounds
 lean -t0 -j4 -DwarningAsError=true CheckAll.lean
 echo 'All declarations and proof paths passed.'

@@ -4,7 +4,7 @@ defaultTargets = ["RangeParityV6"]
 
 [[lean_lib]]
 name = "RangeParityV6"
-roots = ["RangeParityV6","SignedBatch","SignedCaps","SignedGame","SignedFinite","SignedCompare","SignedEnd","SignedTail","SignedButterfly"]
+roots = ["RangeParityV6","SignedBatch","SignedCaps","SignedGame","SignedFinite","SignedCompare","SignedEnd","SignedTail","SignedButterfly","SignedCorollaries","Programs","ProgramBounds"]
 
 [[require]]
 name = "mathlib"
