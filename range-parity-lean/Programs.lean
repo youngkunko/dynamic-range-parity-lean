@@ -14,9 +14,12 @@ computation is free. A run that never halts has no result and infinite cost.
 * `Program.compile` cuts a program off after the longest of its finite runs.
   Memory has finitely many states, so this maximum exists, and it does not
   depend on the memory. `Program.compile_run` shows that the finite tree has
-  the same result, cost and trace on every memory on which the program halts.
-* `Statistics` is the only assumption on the random tape, as in Section 2.2.
-  It says that costs and answers on fixed inputs are measurable. `transfer`
+  the same final memory, result and cost on every halting run.
+  `Program.compile_reads` also preserves the number of distinct initial reads
+  for abortable queries.
+* `Statistics` requires measurable costs and answer events on fixed inputs.
+  `TailStatistics` also covers events involving the initial-read count.
+  Neither requires measurability of addresses. `transfer`
   derives that the statistics of the trees are integrable.
 * `Randomized.statistics` derives that assumption for every data structure
   whose single steps are random variables.
@@ -335,10 +338,11 @@ variable [MeasurableSpace T]
 def Observable {α : Type} (f : T → α) : Prop := ∀ v, MeasurableSet {z | f z = v}
 
 /-- The costs and the answers on every fixed input are measurable. The bounds
-for programs assume this about the random tape and nothing else. -/
+on expected probe cost use only these statistics of the random tape. -/
 structure Statistics (F : T → Machine U Q R a w r) : Prop where
   work : ∀ l, Measurable fun z => work (F z) l
-  ask : ∀ l q, Observable fun z => ask (F z) l q
+  queryWork : ∀ l q, Measurable fun z => CellProbe.queryWork (F z) l q
+  answers : ∀ l q (ok : R → Prop), MeasurableSet {z | Answers (F z) l q ok}
 
 /-- A natural condition on single steps that implies `Statistics`. The initial
 state, and the next action after any fixed register, input and finite
@@ -451,20 +455,16 @@ theorem ask [Countable R] (l : List U) (q : Q) : Observable fun z => ask (F z) l
 theorem work (l : List U) : Measurable fun z => work (F z) l :=
   (hF.exec l).measurable fun o => o.elim ⊤ fun s => (s.2.2 : ℝ≥0∞)
 
-theorem statistics [Countable R] : Statistics F := ⟨hF.work,hF.ask⟩
+theorem statistics [Countable R] : Statistics F :=
+  ⟨hF.work,
+   fun l q => (hF.ask l q).measurable fun o => o.elim ⊤ fun t => (t.2.length : ℝ≥0∞),
+   fun l q ok => (hF.ask l q).set fun o => ∃ t, o = some t ∧ ok t.1⟩
 
 end Randomized
 
 namespace Statistics
 variable {F : T → Machine U Q R a w r} (hF : Statistics F)
 include hF
-
-theorem queryWork [Countable R] (l : List U) (q : Q) : Measurable fun z => queryWork (F z) l q :=
-  (hF.ask l q).measurable fun o => o.elim ⊤ fun t => (t.2.length : ℝ≥0∞)
-
-theorem answers [Countable R] (l : List U) (q : Q) (ok : R → Prop) :
-    MeasurableSet {z | Answers (F z) l q ok} :=
-  (hF.ask l q).set fun o => ∃ t, o = some t ∧ ok t.1
 
 variable (μ : Measure T)
 
@@ -486,8 +486,6 @@ theorem tree_work {l : List U} (h : (∫⁻ z, CellProbe.work (F z) l ∂μ) ≠
   exact ⟨(integrable_toReal_of_lintegral_ne_top (hF.work l).aemeasurable h).congr he,
     (integral_congr_ae he).symm.trans
       (integral_toReal (hF.work l).aemeasurable (ae_lt_top (hF.work l) h))⟩
-
-variable [Countable R]
 
 theorem answers_ae {l : List U} {q : Q} (h : (∫⁻ z, CellProbe.queryWork (F z) l q ∂μ) ≠ ⊤) :
     ∀ᵐ z ∂μ, CellProbe.ask (F z) l q ≠ none := by
@@ -600,7 +598,7 @@ theorem transfer_work (μ : Measure T) {F : T → Machine U Q R a w r} (hF : Sta
 
 /-- The finite trees of a randomized data structure have integrable statistics
 with the values of the original programs. -/
-theorem transfer [Countable R] (μ : Measure T) [IsProbabilityMeasure μ]
+theorem transfer (μ : Measure T) [IsProbabilityMeasure μ]
     {F : T → Machine U Q R a w r} (hF : Statistics F) {X V : Type} [Fintype X] [Fintype V]
     (full : X → List U) (l : V → List U) (q : V → Q) (ok : V → R → Prop)
     [∀ v b, Decidable (ok v b)] (d : R)
@@ -661,15 +659,21 @@ def finishing {V : Type} [Fintype V] (μ : Measure T) (F : T → Machine U Q (Op
     (l : V → List U) (q : V → Q) (ok : V → Option Bool → ℕ → Prop) : ℝ≥0∞ :=
   avg fun v => μ {z | Finishes (F z) (l v) (q v) (ok v)}
 
-theorem Statistics.finishes {F : T → Machine U Q (Option Bool) a w r} (hF : Statistics F)
-    (l : List U) (q : Q) (ok : Option Bool → ℕ → Prop) :
-    MeasurableSet {z | Finishes (F z) l q ok} :=
-  (hF.ask l q).set fun o => ∃ t, o = some t ∧ ok t.1 (firstReads t.2 ∅)
+/-- For the tail bounds, the relevant additional statistic is the number of
+distinct initial reads of a halting query. -/
+structure TailStatistics (F : T → Machine U Q (Option Bool) a w r) : Prop
+    extends Statistics F where
+  finishes : ∀ l q (ok : Option Bool → ℕ → Prop), MeasurableSet {z | Finishes (F z) l q ok}
+
+theorem Randomized.tailStatistics {F : T → Machine U Q (Option Bool) a w r} (hF : Randomized F) :
+    TailStatistics F :=
+  ⟨hF.statistics, fun l q ok =>
+    (hF.ask l q).set fun o => ∃ t, o = some t ∧ ok t.1 (firstReads t.2 ∅)⟩
 
 /-- `transfer` for abortable queries. Here a query may also run forever. Only
 the updates need finite expected work. -/
 theorem transfer_tail (μ : Measure T) [IsProbabilityMeasure μ]
-    {F : T → Machine U Q (Option Bool) a w r} (hF : Statistics F) {X V : Type} [Fintype X]
+    {F : T → Machine U Q (Option Bool) a w r} (hF : TailStatistics F) {X V : Type} [Fintype X]
     [Fintype V] (full : X → List U) (l : V → List U) (q : V → Q)
     (ok : V → Option Bool → ℕ → Prop) [∀ v b k, Decidable (ok v b k)]
     (h0 : ∀ v k, ¬ ok v none k) (hl : ∀ v, ∃ x, l v <+: full x)
@@ -684,7 +688,7 @@ theorem transfer_tail (μ : Measure T) [IsProbabilityMeasure μ]
   obtain ⟨x,hx⟩ := hl v
   let S := {z | ok v (treeFinish (F z) (l v) (q v)).1 (treeFinish (F z) (l v) (q v)).2}
   have he : {z | Finishes (F z) (l v) (q v) (ok v)} =ᵐ[μ] S := by
-    filter_upwards [hF.halts μ (avg_ne_top hu x)] with z hz
+    filter_upwards [hF.toStatistics.halts μ (avg_ne_top hu x)] with z hz
     exact propext (finishes_iff (F z) (q v) (h0 v) (exec_prefix (F z) hx hz))
   have hm : NullMeasurableSet S μ :=
     (hF.finishes (l v) (q v) (ok v)).nullMeasurableSet.congr he

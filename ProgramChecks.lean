@@ -65,7 +65,7 @@ theorem path_parity_tail (C : ℝ) :
         (r:ℝ) ≤ (Real.log n)^2 →
       ∀ (T : Type) [MeasurableSpace T] (μ : Measure T) [IsProbabilityMeasure μ]
         (F : T → Machine Deposit (ExposureDigits.Query p.L p.B) (Option Bool) a w r),
-        Statistics F →
+        TailStatistics F →
         2/3 ≤ pathCorrect p μ F →
         pathWork p μ F ≤ ENNReal.ofReal (8*(p.N:ℝ)*p.L*(w:ℝ)^C) →
         ENNReal.ofReal (5/96) < pathSlow p μ F
@@ -84,7 +84,7 @@ theorem path_parity_tail (C : ℝ) :
   have hf (ok : (p.Table × p.Mark) × p.Coord → Option Bool → ℕ → Prop) :
       finishing μ F (fun v => p.deposits v.1.1 v.1.2) (fun v => v.2) ok ≠ ⊤ :=
     ((avg_le fun _ => prob_le_one).trans_lt ENNReal.one_lt_top).ne
-  obtain ⟨iu,eu⟩ := transfer_work μ hF (ButterflyLB.full p) hu'
+  obtain ⟨iu,eu⟩ := transfer_work μ hF.toStatistics (ButterflyLB.full p) hu'
   obtain ⟨ia,ea⟩ := transfer_tail μ hF (ButterflyLB.full p)
     (fun v : (p.Table × p.Mark) × p.Coord => p.deposits v.1.1 v.1.2) (fun v => v.2)
     (fun v b _ => b = some (ButterflyLB.answer (p.deposits v.1.1 v.1.2) v.2))
@@ -132,7 +132,7 @@ theorem range_parity_reads (C : ℝ) :
       ∀ a w r : ℕ, 1 ≤ w → (a:ℝ) ≤ (Real.log n)^2 → (w:ℝ) ≤ (Real.log n)^2 →
         (r:ℝ) ≤ (Real.log n)^2 →
       ∀ (T : Type) [MeasurableSpace T] (μ : Measure T) [IsProbabilityMeasure μ]
-        (F : T → Machine Point Point (Option Bool) a w r), Statistics F →
+        (F : T → Machine Point Point (Option Bool) a w r), TailStatistics F →
         2/3 ≤ rangeCorrect e μ F →
         rangeWork e μ F ≤ ENNReal.ofReal (e.m * (w:ℝ)^C) →
         ENNReal.ofReal (c * (Real.log n / Real.log (Real.log n))^2) ≤ rangeReads e μ F := by

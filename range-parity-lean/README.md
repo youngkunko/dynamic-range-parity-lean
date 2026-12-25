@@ -14,7 +14,7 @@ for the precise models and proof dependencies.
 
 Section 5 of the paper enforces the individual allowance and Section 6 proves the signed bound. The paper derives the expectation from the joint event. Lean also retains a direct proof of the expected total probe bound in `SignedEnd.lean`. Appendix B describes the correspondence.
 
-The signed modules have been compiled with warnings treated as errors and audited by Lean's axiom collector. The December 23 verification reports and logs apply to the original files. On December 25 the original file and the signed modules also passed lean4checker and nanoda 0.4.33, an independent proof checker written in Rust.
+The signed modules have been compiled with warnings treated as errors and audited by Lean's axiom collector. The December 23 verification reports and logs apply to the original files. The original independent nanoda 0.4.33 run covered `RangeParityV6.lean` and the original eight signed modules. The four files added in PR #1 fall outside that run. See the repository README for the scope of each check.
 
 ## Reproducing the check
 

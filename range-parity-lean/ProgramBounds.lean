@@ -7,7 +7,7 @@ import SignedButterfly
 # The lower bounds for arbitrary programs
 
 The theorems below repeat the bounded-error results for the programs of
-`Programs.lean`. A program need not halt, and `Statistics` replaces every
+`Programs.lean`. A program need not halt, and `Statistics` or `TailStatistics` replaces every
 integrability hypothesis. It holds whenever the single steps are random
 variables, by `Randomized.statistics`. Costs take values in [0,∞], and a run that does not
 halt has infinite cost. A query that does not halt counts as an error.
@@ -177,7 +177,7 @@ theorem range_parity_tail (C : ℝ) :
       ∀ a w r : ℕ, 1 ≤ w → (a:ℝ) ≤ (Real.log n)^2 → (w:ℝ) ≤ (Real.log n)^2 →
         (r:ℝ) ≤ (Real.log n)^2 →
       ∀ (T : Type) [MeasurableSpace T] (μ : Measure T) [IsProbabilityMeasure μ]
-        (F : T → Machine Point Point (Option Bool) a w r), Statistics F →
+        (F : T → Machine Point Point (Option Bool) a w r), TailStatistics F →
         2/3 ≤ rangeCorrect e μ F →
         rangeWork e μ F ≤ ENNReal.ofReal (e.m * (w:ℝ)^C) →
         ENNReal.ofReal (5/96) < rangeSlow e μ F
@@ -195,7 +195,7 @@ theorem range_parity_tail (C : ℝ) :
   have hu' : rangeWork e μ F ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hu
   have hl (v : (e.X × e.S) × e.J) : ∃ x, Audit.stopped e v.1.1 v.1.2 <+: e.points x :=
     ⟨v.1.1,List.take_prefix _ _⟩
-  obtain ⟨iu,eu⟩ := transfer_work μ hF e.points hu'
+  obtain ⟨iu,eu⟩ := transfer_work μ hF.toStatistics e.points hu'
   obtain ⟨ia,ea⟩ := transfer_tail μ hF e.points
     (fun v : (e.X × e.S) × e.J => Audit.stopped e v.1.1 v.1.2) (fun v => e.query v.2)
     (fun v b _ => b = some (Audit.parity (Audit.stopped e v.1.1 v.1.2) (e.query v.2)))

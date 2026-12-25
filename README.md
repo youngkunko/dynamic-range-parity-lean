@@ -43,7 +43,7 @@ A `CellProbe.Program` fixes its next action (halt, read or write) after every fi
 | Corollary A.2, last sentence | `CellProbe.range_parity_reads` | `ProgramChecks.lean` |
 | Theorem 3.1 | `CellProbe.path_parity_tail` | `ProgramChecks.lean` |
 
-These theorems do not assume that any statistic is integrable. Their one assumption on the random tape is `CellProbe.Statistics`: the costs and answers on every fixed input are measurable, as in Section 2.2. `CellProbe.Randomized.statistics` proves this for every data structure whose initial state and single steps are random variables. Costs take values in [0, ∞], so the expected query cost may be infinite.
+The bounds for expected probe cost assume `CellProbe.Statistics`. For each fixed input the update and query costs and the answer events must be measurable. The tail and initial-read bounds use `CellProbe.TailStatistics`, which also covers events determined by the answer and number of distinct initial reads. The addresses can remain unobserved. When the initial state and each step are random variables, `CellProbe.Randomized.statistics` and `CellProbe.Randomized.tailStatistics` establish these hypotheses. Costs take values in [0, ∞], so finite expected query cost is never an extra hypothesis of these lower bounds.
 
 The proof differs in one detail from Section 2.2. It does not keep only the runs that occur on the hard inputs. For a fixed tape there are finitely many memories, so among the runs of an operation that halt there is a longest one, and the tree is cut off there. This works for all inputs at once, which prefix selection and range median need.
 
@@ -74,6 +74,8 @@ The definitions behind the statements for finite trees are the following.
 The zero-error versions of Theorems 1.1 and 3.1 and Corollaries 1.2 and A.2 are `ButterflyLB.path_main`, `ButterflyLB.path_tail`, `Audit.main_from_tail` and `Audit.flat_tail`. The proofs of the bounded-error results do not use them, and `range-parity-lean/CheckAll.lean` and `BoundedErrorChecks.lean` check this. Comments in `RangeParityV6.lean`, `StatementChecks.lean` and `statements.md` were written for an earlier draft of the paper, in which the zero-error versions had these numbers.
 
 ## What was checked
+
+The counts and external checker results below describe commit `7efdedf` before the change to measurability. The revision with separate cost and tail statistics has 6,292 declarations in the 12 proof modules. The changed Lean files and the axiom and dependency checks passed with Lean 4.24.0 and Mathlib v4.24.0.
 
 On December 25, 2026 (UTC), Claude compiled all files with the Lean 4.24.0 release and Mathlib v4.24.0 built from source, with warnings treated as errors, and ran `verify-all.sh` from start to finish. All 6,285 declarations in `range-parity-lean/` depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`, and so do the theorems in the other four files. No file uses `sorry`, `admit` or `native_decide`.
 
