@@ -1,6 +1,6 @@
 # Dynamic path parity on butterflies and 2D range parity
 
-This Lean project contains the original proofs in `RangeParityV6.lean` and the bounded-error extension in eight signed modules. It needs only Lean and Mathlib, with no earlier range parity project or compiled project files. The results table below follows the revised manuscript. Comments in the original Lean files, the historical inventory and the original logs retain the December 23 numbering.
+This Lean project contains the original proofs in `RangeParityV6.lean` and the bounded-error extension in nine signed modules. `Programs.lean` and `ProgramBounds.lean` extend the results from finite trees to arbitrary programs. It needs only Lean and Mathlib, with no earlier range parity project or compiled project files. The results table below follows the revised manuscript. Comments in the original Lean files, the historical inventory and the original logs retain the December 23 numbering.
 
 ## Bounded-error extension
 
@@ -14,7 +14,7 @@ for the precise models and proof dependencies.
 
 Section 5 of the paper enforces the individual allowance and Section 6 proves the signed bound. The paper derives the expectation from the joint event. Lean also retains a direct proof of the expected total probe bound in `SignedEnd.lean`. Appendix B describes the correspondence.
 
-The signed modules have been compiled with warnings treated as errors and audited by Lean's axiom collector. The December 23 verification reports and logs apply to the original files. On December 25 the original file and the signed modules also passed lean4checker and nanoda 0.4.33, an independent proof checker written in Rust.
+The signed modules have been compiled with warnings treated as errors and audited by Lean's axiom collector. The December 23 verification reports and logs apply to the original files. On December 25 all proof files of commit `637e2d4`, including the four files added in PR #1, passed `lean4checker` and nanoda, an independent proof checker. See the repository README for the details.
 
 ## Reproducing the check
 
@@ -26,7 +26,7 @@ lake exe cache get
 lake env bash verify.sh
 ```
 
-With dependencies installed, the last command suffices to check V6 and all eight signed modules. The supplied `verify.sh` compiles these modules into a fresh temporary directory with warnings treated as errors. It then runs `CheckAll.lean`. The checker rejects project axioms, traverses the dependencies of every declaration in these modules, and permits only `propext`, `Classical.choice` and `Quot.sound`. It also checks selected proof dependencies for ten original results and four bounded-error results. The original run is recorded in `verification.log`. The extended check ends with `All declarations and proof paths passed.`
+With dependencies installed, the last command suffices to check V6, all nine signed modules and the two program modules. The supplied `verify.sh` compiles these modules into a fresh temporary directory with warnings treated as errors. It then runs `CheckAll.lean`. The checker rejects project axioms, traverses the dependencies of every declaration in these modules, and permits only `propext`, `Classical.choice` and `Quot.sound`. It also checks selected proof dependencies for ten original results, four bounded-error results and the thirteen results on Corollary 1.3 and arbitrary programs. The original run is recorded in `verification.log`. The extended check ends with `All declarations and proof paths passed.`
 
 ## Results
 
@@ -72,7 +72,7 @@ The law in `path_tail` is fixed before the requested probability, bit budgets or
 
 ## Corollary 1.3
 
-The following Lean reductions cover zero error. Appendix A of the revised paper extends the lower bounds to per-input error at most 1/3.
+The following Lean reductions cover zero error. `SignedCorollaries.lean` applies the same reductions to `Audit.flat_bounded_error` and proves the lower bounds for error at most 1/3 on every input, as in Appendix A of the revised paper.
 
 Stabbing uses the rectangle from each inserted point to (n,n). Injectivity preserves distinctness.
 

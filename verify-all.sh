@@ -9,4 +9,5 @@ lake env lean -R .. -DwarningAsError=true -o "$work/StatementChecks.olean" ../St
 lake env lean -DwarningAsError=true Correspondence.lean
 lake env lean -R .. -DwarningAsError=true -o "$work/BoundedErrorChecks.olean" ../BoundedErrorChecks.lean
 lake env bash -c 'LEAN_PATH="$1:$LEAN_PATH" lean -DwarningAsError=true ../RandomizedStatementChecks.lean' _ "$work"
+lake env bash -c 'LEAN_PATH="$1:$LEAN_PATH" lean -DwarningAsError=true ../ProgramChecks.lean' _ "$work"
 echo 'All module and supplementary checks passed.'

@@ -43,8 +43,18 @@ SignedTail or SignedButterfly.
 
 All results use V6's finite adaptive trees. A random seed selects a machine
 independently of the hard input. The statements assume integrability of the
-displayed costs and accuracy statistics. As in V6, translation from arbitrary
-programs to trees and the associated measurability arguments are external.
+displayed costs and accuracy statistics. The translation from arbitrary
+programs to trees and the associated measurability arguments are in
+Programs.lean.
+
+* **SignedCorollaries.lean** proves Corollary 1.3 with bounded error.
+  `StabbingLB.stabbing_bounded_error` assumes average success at least 2/3
+  on a fixed law. `SelectionLB.prefix_selection_bounded_error` and
+  `SelectionLB.range_median_bounded_error` assume error at most 1/3 on every
+  legal history and query. The versions with `_index` return the full index.
+* **ProgramBounds.lean** states these results for arbitrary programs. The
+  translation to finite trees and the measurability are proved in
+  Programs.lean.
 
 ## Proof map
 
