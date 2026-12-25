@@ -75,11 +75,9 @@ The zero-error versions of Theorems 1.1 and 3.1 and Corollaries 1.2 and A.2 are 
 
 ## What was checked
 
-The counts and external checker results below describe commit `7efdedf` before the change to measurability. The revision with separate cost and tail statistics has 6,292 declarations in the 12 proof modules. The changed Lean files and the axiom and dependency checks passed with Lean 4.24.0 and Mathlib v4.24.0.
+On December 25, 2026 (UTC), Claude rebuilt all 16 proof files of commit `637e2d4` from source with the Lean 4.24.0 release and Mathlib v4.24.0, with warnings treated as errors. No Lean file has changed since that commit. All 6,292 declarations in the 12 proof modules in `range-parity-lean/` depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`, and so do the theorems in the other four files. No file uses `sorry`, `admit` or `native_decide`.
 
-On December 25, 2026 (UTC), Claude compiled all files with the Lean 4.24.0 release and Mathlib v4.24.0 built from source, with warnings treated as errors, and ran `verify-all.sh` from start to finish. All 6,285 declarations in `range-parity-lean/` depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`, and so do the theorems in the other four files. No file uses `sorry`, `admit` or `native_decide`.
-
-All proofs also pass `lean4checker`, which replays them in Lean's own kernel. The files that existed before `SignedCorollaries.lean`, `Programs.lean`, `ProgramBounds.lean` and `ProgramChecks.lean` were added also pass nanoda 0.4.33, an independent proof checker that shares no code with Lean's kernel. It accepts every proof in those files and everything they use from Lean and Mathlib, 33,793 declarations in total, with only the same three axioms. Claude also compared the Lean statements with the numbered statements of the paper, as described in Appendix B.
+All 16 files, including the four files added in PR #1, also pass two more checkers. `lean4checker` replays the proofs in Lean's own kernel. nanoda is an independent proof checker that shares no code with Lean's kernel. It checked 33,469 declarations from these files and from Lean and Mathlib with no errors, and with only the same three axioms. Claude also compared the bounded-error Lean statements for finite trees with the numbered statements of the paper, as described in Appendix B.
 
 Claude wrote `StatementChecks.lean`, `RandomizedStatementChecks.lean`, `SignedCorollaries.lean`, `Programs.lean`, `ProgramBounds.lean` and `ProgramChecks.lean`. The statements in the last four files were written from arXiv version 1 and this repository, without the paper's current text of Section 2.2 and Appendix A.3.
 
