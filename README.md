@@ -41,6 +41,7 @@ A `CellProbe.Program` fixes its next action (halt, read or write) after every fi
 | Corollary 1.3(iii), error 1/3 | `CellProbe.range_median` | `range-parity-lean/ProgramBounds.lean` |
 | Corollary A.2 | `CellProbe.range_parity_tail` | `range-parity-lean/ProgramBounds.lean` |
 | Corollary A.2, last sentence | `CellProbe.range_parity_reads` | `ProgramChecks.lean` |
+| Corollary A.2, both claims for the same distribution and constant | `CellProbe.range_parity_joint_reads` | `JointA2.lean` |
 | Theorem 3.1 | `CellProbe.path_parity_tail` | `ProgramChecks.lean` |
 
 The bounds for expected probe cost assume `CellProbe.Statistics`. For each fixed input the update and query costs and the answer events must be measurable. The tail and initial-read bounds use `CellProbe.TailStatistics`, which also covers events determined by the answer and number of distinct initial reads. The addresses can remain unobserved. When the initial state and each step are random variables, `CellProbe.Randomized.statistics` and `CellProbe.Randomized.tailStatistics` establish these hypotheses. Costs take values in [0, ∞], so finite expected query cost is never an extra hypothesis of these lower bounds.
@@ -69,17 +70,22 @@ The definitions behind the statements for finite trees are the following.
 | `StatementChecks.lean` | For the zero-error results, shows that the answers are defined as in the paper and that the hypotheses can be met |
 | `RandomizedStatementChecks.lean` | Shows that the hypotheses of the bounded-error theorems can be met, and proves equation (1) of Lemma 2.1, Lemmas 5.1, 5.2 and 6.1 and Corollary 5.3 in the form printed in the paper. For Corollary 5.3 it takes the overflow bound of Lemma 4.1 as a hypothesis. |
 | `ProgramChecks.lean` | Theorem 3.1 and the last sentence of Corollary A.2 for arbitrary programs. Shows that algorithms with internal states and finite trees are programs, and that the hypotheses for programs can be met. |
+| `JointA2.lean` | Both claims of Corollary A.2 for arbitrary programs in one theorem, with the same distribution and the same constant |
 | `verify-all.sh` | Compiles everything and checks the axioms |
 
 The zero-error versions of Theorems 1.1 and 3.1 and Corollaries 1.2 and A.2 are `ButterflyLB.path_main`, `ButterflyLB.path_tail`, `Audit.main_from_tail` and `Audit.flat_tail`. The proofs of the bounded-error results do not use them, and `range-parity-lean/CheckAll.lean` and `BoundedErrorChecks.lean` check this. Comments in `RangeParityV6.lean`, `StatementChecks.lean` and `statements.md` were written for an earlier draft of the paper, in which the zero-error versions had these numbers.
 
 ## What was checked
 
-On December 25, 2026 (UTC), Claude rebuilt all 16 proof files of commit `637e2d4` from source with the Lean 4.24.0 release and Mathlib v4.24.0, with warnings treated as errors. No Lean file has changed since that commit. All 6,292 declarations in the 12 proof modules in `range-parity-lean/` depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`, and so do the theorems in the other four files. No file uses `sorry`, `admit` or `native_decide`.
+On December 25, 2026 (UTC), Claude rebuilt all 16 proof files of commit `637e2d4` from source with the Lean 4.24.0 release and Mathlib v4.24.0, with warnings treated as errors. None of these files has changed since that commit. `JointA2.lean` was added later and is covered separately below. All 6,292 declarations in the 12 proof modules in `range-parity-lean/` depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`, and so do the theorems in the other four files. No file uses `sorry`, `admit` or `native_decide`.
 
 All 16 files, including the four files added in PR #1, also pass two more checkers. `lean4checker` replays the proofs in Lean's own kernel. nanoda is an independent proof checker that shares no code with Lean's kernel. It checked 33,469 declarations from these files and from Lean and Mathlib with no errors, and with only the same three axioms. Claude also compared the bounded-error Lean statements for finite trees with the numbered statements of the paper, as described in Appendix B.
 
-Claude wrote `StatementChecks.lean`, `RandomizedStatementChecks.lean`, `SignedCorollaries.lean`, `Programs.lean`, `ProgramBounds.lean` and `ProgramChecks.lean`. The statements in the last four files were written from arXiv version 1 and this repository, without the paper's current text of Section 2.2 and Appendix A.3.
+`JointA2.lean` compiles in the same setup with warnings treated as errors, depends only on the same three axioms and passes `lean4checker`. nanoda was not run on it.
+
+Claude wrote `StatementChecks.lean`, `RandomizedStatementChecks.lean`, `SignedCorollaries.lean`, `Programs.lean`, `ProgramBounds.lean` and `ProgramChecks.lean`. The statements in the last four files were written from arXiv version 1 and this repository. An audit report on commit `637e2d4` later compared the Lean statements with the revised text of the paper, `range-parity-revised.tex`. That comparison is a mathematical review and not a Lean check. It found no missing lower-bound argument under the usual measurable randomized cell-probe model.
+
+The report's main qualification concerns measurability. `CellProbe.Statistics` and `CellProbe.TailStatistics` make their assumptions for every update list and every query, including illegal inputs and inputs outside the support of the hard distribution. The report says that Section 2.2 can naturally be read this way. A weaker reading, which assumes only the aggregate probabilities or only measurability on legal inputs, is not established.
 
 ## Reproducing the check
 
@@ -98,7 +104,7 @@ Then run
 bash verify-all.sh
 ```
 
-The script compiles the project into a fresh temporary directory with warnings treated as errors, and checks all declarations, the axioms and selected dependencies of the final theorems. Then it compiles the other four files. The last line should read `All module and supplementary checks passed.`
+The script compiles the project into a fresh temporary directory with warnings treated as errors, and checks all declarations, the axioms and selected dependencies of the final theorems. Then it compiles the other five files. The last line should read `All module and supplementary checks passed.`
 
 ## Checksums
 
